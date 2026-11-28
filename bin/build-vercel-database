@@ -1,5 +1,6 @@
 #!/usr/bin/env ruby
 
+require "json"
 require "securerandom"
 require "sqlite3"
 require "tmpdir"
@@ -9,10 +10,20 @@ root = File.expand_path("..", __dir__)
 db_dir = File.join(root, "db")
 snapshot = File.join(db_dir, "vercel.sqlite3")
 
+buses = JSON.parse(File.read(File.join(db_dir, "data.json"))).fetch("busSchedules")
+trips = buses.flat_map { |bus| bus.fetch("schedule") }
+expected_counts = {
+  bus_schedules: buses.size,
+  routes: buses.sum { |bus| bus.fetch("route").size },
+  schedules: trips.size,
+  stations: trips.sum { |trip| trip.fetch("stations").size }
+}
+
 Dir.mktmpdir("vercel-", db_dir) do |directory|
   database = File.join(directory, "vercel.sqlite3")
   env = {
     "DATABASE_URL" => "sqlite3:#{URI::DEFAULT_PARSER.escape(database)}",
+    "PRIMARY_DATABASE_URL" => nil,
     "RAILS_ENV" => "production",
     "SECRET_KEY_BASE" => SecureRandom.hex(64),
     "VERCEL" => nil
@@ -23,6 +34,11 @@ Dir.mktmpdir("vercel-", db_dir) do |directory|
   end
 
   SQLite3::Database.new(database) do |connection|
+    expected_counts.each do |table, expected|
+      actual = connection.get_first_value("SELECT COUNT(*) FROM #{table}")
+      abort "Expected #{expected} #{table} from db/data.json, found #{actual}." unless actual == expected
+    end
+
     unless connection.get_first_value("PRAGMA journal_mode = DELETE") == "delete"
       abort "Failed to consolidate the Vercel database into a single file."
     end
@@ -31,4 +47,4 @@ Dir.mktmpdir("vercel-", db_dir) do |directory|
   File.rename(database, snapshot)
 end
 
-puts "Built db/vercel.sqlite3"
+puts "Built db/vercel.sqlite3 with #{expected_counts.map { |table, count| "#{count} #{table}" }.join(', ')}."

@@ -101,7 +101,7 @@ The Vercel Ruby runtime runs Rails through `config.ru`. The deployment includes 
    curl -fsS 'https://your-project.vercel.app/api/v1/schedules?departure=high+court+junction&destination=ernakulam+south&time=12:00&restrict=true'
    ```
 
-When `db/data.json` or the migrations change, rebuild the database with Ruby 3.3 and push the updated snapshot to redeploy.
+When `db/data.json`, the seeds, or the migrations change, rebuild the database with Ruby 3.3 and push the updated snapshot to redeploy. The build checks that the snapshot contains the expected number of bus records, routes, trips, and stations before replacing it.
 
 ```sh
 bundle install

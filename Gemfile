@@ -44,6 +44,10 @@ group :development, :test do
   gem "debug", platforms: %i[ mri mswin mswin64 mingw x64_mingw ]
 end
 
+group :test do
+  gem "minitest", "~> 5.0" # Rails 7.1's test runner uses the Minitest 5 API.
+end
+
 group :development do
   # Speed up commands on slow machines / big apps [https://github.com/rails/spring]
   # gem "spring"
