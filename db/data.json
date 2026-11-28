@@ -271545,6 +271545,276 @@
             ]
           }
         ]
+      },
+      {
+        "Vehicle Number": "KL 36 A 3575",
+        "route": [
+          "KALAKOODU",
+          "ERATTUPETTA",
+          "KANJIRAPPALLY"
+        ],
+        "schedule": [
+          {
+            "trip": 1,
+            "stations": [
+              {
+                "station": "KALAKOODU",
+                "arrivalTime": "05:55 am",
+                "departureTime": "05:55 am"
+              },
+              {
+                "station": "ERATTUPETTA",
+                "arrivalTime": "06:25 am",
+                "departureTime": "06:25 am"
+              }
+            ]
+          },
+          {
+            "trip": 2,
+            "stations": [
+              {
+                "station": "ERATTUPETTA",
+                "arrivalTime": "06:40 am",
+                "departureTime": "06:40 am"
+              },
+              {
+                "station": "KALAKOODU",
+                "arrivalTime": "07:10 am",
+                "departureTime": "07:10 am"
+              }
+            ]
+          },
+          {
+            "trip": 3,
+            "stations": [
+              {
+                "station": "KALAKOODU",
+                "arrivalTime": "07:20 am",
+                "departureTime": "07:20 am"
+              },
+              {
+                "station": "ERATTUPETTA",
+                "arrivalTime": "07:50 am",
+                "departureTime": "07:50 am"
+              }
+            ]
+          },
+          {
+            "trip": 4,
+            "stations": [
+              {
+                "station": "ERATTUPETTA",
+                "arrivalTime": "07:54 am",
+                "departureTime": "07:54 am"
+              },
+              {
+                "station": "KANJIRAPPALLY",
+                "arrivalTime": "08:34 am",
+                "departureTime": "08:34 am"
+              }
+            ]
+          },
+          {
+            "trip": 5,
+            "stations": [
+              {
+                "station": "KANJIRAPPALLY",
+                "arrivalTime": "08:53 am",
+                "departureTime": "08:53 am"
+              },
+              {
+                "station": "ERATTUPETTA",
+                "arrivalTime": "09:33 am",
+                "departureTime": "09:33 am"
+              }
+            ]
+          },
+          {
+            "trip": 6,
+            "stations": [
+              {
+                "station": "ERATTUPETTA",
+                "arrivalTime": "10:00 am",
+                "departureTime": "10:00 am"
+              },
+              {
+                "station": "KANJIRAPPALLY",
+                "arrivalTime": "10:40 am",
+                "departureTime": "10:40 am"
+              }
+            ]
+          },
+          {
+            "trip": 7,
+            "stations": [
+              {
+                "station": "KANJIRAPPALLY",
+                "arrivalTime": "11:11 am",
+                "departureTime": "11:11 am"
+              },
+              {
+                "station": "ERATTUPETTA",
+                "arrivalTime": "11:51 am",
+                "departureTime": "11:51 am"
+              }
+            ]
+          },
+          {
+            "trip": 8,
+            "stations": [
+              {
+                "station": "ERATTUPETTA",
+                "arrivalTime": "12:00 pm",
+                "departureTime": "12:00 pm"
+              },
+              {
+                "station": "KALAKOODU",
+                "arrivalTime": "12:40 pm",
+                "departureTime": "12:40 pm"
+              }
+            ]
+          },
+          {
+            "trip": 9,
+            "stations": [
+              {
+                "station": "KALAKOODU",
+                "arrivalTime": "12:45 pm",
+                "departureTime": "12:45 pm"
+              },
+              {
+                "station": "ERATTUPETTA",
+                "arrivalTime": "01:15 pm",
+                "departureTime": "01:15 pm"
+              }
+            ]
+          },
+          {
+            "trip": 10,
+            "stations": [
+              {
+                "station": "ERATTUPETTA",
+                "arrivalTime": "01:20 pm",
+                "departureTime": "01:20 pm"
+              },
+              {
+                "station": "KALAKOODU",
+                "arrivalTime": "01:50 pm",
+                "departureTime": "01:50 pm"
+              }
+            ]
+          },
+          {
+            "trip": 11,
+            "stations": [
+              {
+                "station": "KALAKOODU",
+                "arrivalTime": "02:30 pm",
+                "departureTime": "02:30 pm"
+              },
+              {
+                "station": "ERATTUPETTA",
+                "arrivalTime": "03:00 pm",
+                "departureTime": "03:00 pm"
+              }
+            ]
+          },
+          {
+            "trip": 12,
+            "stations": [
+              {
+                "station": "ERATTUPETTA",
+                "arrivalTime": "03:12 pm",
+                "departureTime": "03:12 pm"
+              },
+              {
+                "station": "KANJIRAPPALLY",
+                "arrivalTime": "03:52 pm",
+                "departureTime": "03:52 pm"
+              }
+            ]
+          },
+          {
+            "trip": 13,
+            "stations": [
+              {
+                "station": "KANJIRAPPALLY",
+                "arrivalTime": "04:05 pm",
+                "departureTime": "04:05 pm"
+              },
+              {
+                "station": "ERATTUPETTA",
+                "arrivalTime": "04:45 pm",
+                "departureTime": "04:45 pm"
+              }
+            ]
+          },
+          {
+            "trip": 14,
+            "stations": [
+              {
+                "station": "ERATTUPETTA",
+                "arrivalTime": "05:05 pm",
+                "departureTime": "05:05 pm"
+              },
+              {
+                "station": "KANJIRAPPALLY",
+                "arrivalTime": "05:45 pm",
+                "departureTime": "05:45 pm"
+              }
+            ]
+          },
+          {
+            "trip": 15,
+            "stations": [
+              {
+                "station": "KANJIRAPPALLY",
+                "arrivalTime": "06:07 pm",
+                "departureTime": "06:07 pm"
+              },
+              {
+                "station": "ERATTUPETTA",
+                "arrivalTime": "06:47 pm",
+                "departureTime": "06:47 pm"
+              },
+              {
+                "station": "KALAKOODU",
+                "arrivalTime": "07:17 pm",
+                "departureTime": "07:17 pm"
+              }
+            ]
+          },
+          {
+            "trip": 16,
+            "stations": [
+              {
+                "station": "KALAKOODU",
+                "arrivalTime": "07:30 pm",
+                "departureTime": "07:30 pm"
+              },
+              {
+                "station": "ERATTUPETTA",
+                "arrivalTime": "08:00 pm",
+                "departureTime": "08:00 pm"
+              }
+            ]
+          },
+          {
+            "trip": 17,
+            "stations": [
+              {
+                "station": "ERATTUPETTA",
+                "arrivalTime": "08:35 pm",
+                "departureTime": "08:35 pm"
+              },
+              {
+                "station": "KALAKOODU",
+                "arrivalTime": "09:05 pm",
+                "departureTime": "09:05 pm"
+              }
+            ]
+          }
+        ]
       }
     ]
   }
