@@ -81,6 +81,13 @@ test:
 #
 production:
   <<: *default
+<% if ENV["VERCEL"] == "1" %>
+  <% require "sqlite3" %>
+  # The function bundle is read-only. Immutable mode avoids journal and lock files.
+  database: "file:<%= Rails.root.join('db/vercel.sqlite3') %>?immutable=1"
+  flags: <%= SQLite3::Constants::Open::READONLY | SQLite3::Constants::Open::URI %>
+<% else %>
   database: busapi_production
   username: busapi
   password: <%= ENV["BUSAPI_DATABASE_PASSWORD"] %>
+<% end %>

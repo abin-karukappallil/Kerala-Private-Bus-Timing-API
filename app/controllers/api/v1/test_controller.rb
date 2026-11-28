@@ -1,6 +1,6 @@
 require 'time'
 
-class Api::V1::testController < ApplicationController
+class Api::V1::TestController < ApplicationController
   def index
     departure_station = params[:departure]
     destination_station = params[:destination]

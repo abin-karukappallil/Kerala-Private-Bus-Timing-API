@@ -1,0 +1,34 @@
+#!/usr/bin/env ruby
+
+require "securerandom"
+require "sqlite3"
+require "tmpdir"
+require "uri"
+
+root = File.expand_path("..", __dir__)
+db_dir = File.join(root, "db")
+snapshot = File.join(db_dir, "vercel.sqlite3")
+
+Dir.mktmpdir("vercel-", db_dir) do |directory|
+  database = File.join(directory, "vercel.sqlite3")
+  env = {
+    "DATABASE_URL" => "sqlite3:#{URI::DEFAULT_PARSER.escape(database)}",
+    "RAILS_ENV" => "production",
+    "SECRET_KEY_BASE" => SecureRandom.hex(64),
+    "VERCEL" => nil
+  }
+
+  unless system(env, "bundle", "exec", "rails", "db:migrate", "db:seed", chdir: root)
+    abort "Failed to migrate and seed the Vercel database."
+  end
+
+  SQLite3::Database.new(database) do |connection|
+    unless connection.get_first_value("PRAGMA journal_mode = DELETE") == "delete"
+      abort "Failed to consolidate the Vercel database into a single file."
+    end
+  end
+
+  File.rename(database, snapshot)
+end
+
+puts "Built db/vercel.sqlite3"

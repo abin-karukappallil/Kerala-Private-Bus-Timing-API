@@ -1,16 +1,19 @@
 source "https://rubygems.org"
 
-ruby "3.2.2"
+ruby "~> 3.3.0"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 gem "rails", "~> 7.1.2"
 
-# Use postgresql as the database for Active Record
+# Use SQLite for Active Record.
 gem "sqlite3"
 # gem "pg", "~> 1.1"
 
 # Use the Puma web server [https://github.com/puma/puma]
 gem "puma", ">= 5.0"
+
+# Required by Vercel's Ruby runtime, including for Rack applications.
+gem "webrick", require: false
 
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 # gem "jbuilder"

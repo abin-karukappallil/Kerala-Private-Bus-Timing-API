@@ -87,6 +87,28 @@ https://busapi.amithv.xyz/api/v1/search?vehicle_number=KL41A1251
 
 This will return the full route of the bus with the vehicle number "KL41A1251".
 
+## Deploy to Vercel
+
+The Vercel Ruby runtime runs Rails through `config.ru`. The deployment includes a read-only SQLite database built from `db/data.json` using the existing Rails migrations and seeds. [Vercel Ruby runtime documentation](https://vercel.com/docs/functions/runtimes/ruby)
+
+1. Commit these changes, including `Gemfile.lock` and `db/vercel.sqlite3`, and push them to your Git repository.
+2. Import the repository in Vercel. Leave the root directory at the repository root and keep the build, install, and output settings at their defaults. `vercel.json` selects the Ruby preset. [Import a project in Vercel](https://vercel.com/new)
+3. Generate a Rails secret locally with `ruby -rsecurerandom -e 'puts SecureRandom.hex(64)'`. Add the generated value under **Environment Variables** as `SECRET_KEY_BASE` for Production and Preview. Keep **Automatically expose System Environment Variables** enabled so Rails can detect Vercel.
+4. Click **Deploy**. Replace `your-project.vercel.app` with your deployment domain and try both endpoints.
+
+   ```sh
+   curl -fsS 'https://your-project.vercel.app/api/v1/search?vehicle_number=KL41A1251'
+   curl -fsS 'https://your-project.vercel.app/api/v1/schedules?departure=high+court+junction&destination=ernakulam+south&time=12:00&restrict=true'
+   ```
+
+When `db/data.json` or the migrations change, rebuild the database with Ruby 3.3 and push the updated snapshot to redeploy.
+
+```sh
+bundle install
+bundle exec ruby bin/build-vercel-database
+git add db/vercel.sqlite3
+```
+
 # Installation Guide
 
 Follow the steps below to install and setup the API:
