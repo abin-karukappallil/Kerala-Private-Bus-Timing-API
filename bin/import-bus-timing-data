@@ -1,0 +1,36 @@
+#!/usr/bin/env ruby
+
+require "json"
+require "open-uri"
+require "tempfile"
+
+revision = "22752694da65874a791e5e30adc12a6cf18fa7cd"
+source = "https://raw.githubusercontent.com/amith-vp/Kerala-Private-Bus-Timing/#{revision}"
+districts = %w[
+  alappuzha attingal ernakulam idukki kannur kottayam kozhikkode
+  malappuram muvattupuzha palakkad-1 palakkad-2 pathanamthitta vadakara wayanad
+]
+directory = File.expand_path("../db", __dir__)
+count = 0
+
+Tempfile.create(["bus-timing-data-", ".json"], directory) do |output|
+  output.write("{\n  \"busSchedules\": [")
+  districts.each do |district|
+    records = URI.open("#{source}/#{district}.json", open_timeout: 15, read_timeout: 45) do |file|
+      JSON.parse(file.read).fetch("busSchedules")
+    end
+    raise "No bus schedules in #{district}.json" unless records.is_a?(Array) && !records.empty?
+
+    records.each do |record|
+      output.write(count.zero? ? "\n" : ",\n")
+      output.write("    #{JSON.generate(record)}")
+      count += 1
+    end
+  end
+  output.write("\n  ]\n}\n")
+  output.chmod(0o644)
+  output.close
+  File.rename(output.path, File.join(directory, "data.json"))
+end
+
+puts "Imported #{count} bus schedules from #{districts.length} files into db/data.json."

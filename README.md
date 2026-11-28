@@ -106,7 +106,7 @@ When `db/data.json`, the seeds, or the migrations change, rebuild the database w
 ```sh
 bundle install
 bundle exec ruby bin/build-vercel-database
-git add db/vercel.sqlite3
+git add db/data.json db/vercel.sqlite3
 ```
 
 # Installation Guide
@@ -144,9 +144,15 @@ Next, migrate the database by running the following command in your terminal:
 rails db:migrate
 ```
 
-## Step 4: Add JSON File
+## Step 4: Timetable dataset
 
-Download the required JSON file from [amith-vp/Kerala-Private-Bus-Timing](https://github.com/amith-vp/Kerala-Private-Bus-Timing) and paste it in the `db/data.json` directory of your cloned repository.
+`db/data.json` includes all 14 timetable files from the [Kerala Private Bus Timing dataset](https://github.com/amith-vp/Kerala-Private-Bus-Timing/tree/22752694da65874a791e5e30adc12a6cf18fa7cd). To regenerate it from the pinned revision, run:
+
+```sh
+ruby bin/import-bus-timing-data
+```
+
+For Vercel, run `bundle exec ruby bin/build-vercel-database` after regenerating the JSON so the bundled SQLite database picks up the updated records.
 
 ## Step 5: Seed the Database
 
